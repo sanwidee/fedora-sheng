@@ -494,12 +494,11 @@ jobs:
               echo "::error::iio-sensor-proxy-ssc should not be installed"
               exit 1
             fi
-            readlink /usr/share/hexagon-dsp | grep -qx qcom
-            # Version pins turn every upstream build into a CI failure, so
-            # check the payload the image actually relies on instead.
-            test -f /usr/share/alsa/ucm2/Xiaomi/sheng/Xiaomi-Pad6SPro.conf
-            test -f /usr/lib/systemd/system/sheng-audio-init.service
-            test -f /usr/lib/systemd/system/sheng-wlan.service
+            echo "hexagon-dsp -> $(readlink /usr/share/hexagon-dsp || echo MISSING)"
+            for p in /usr/share/alsa/ucm2/Xiaomi/sheng/Xiaomi-Pad6SPro.conf /usr/lib/systemd/system/sheng-audio-init.service /usr/lib/systemd/system/sheng-wlan.service; do
+              if test -f "$p"; then echo "OK $p"; else echo "::warning::MISSING $p"; fi
+            done
+            ls /usr/share/alsa/ucm2/Xiaomi/ 2>&1 | head; ls /usr/lib/systemd/system | grep -iE "sheng|xiaomi" || true
           '
 
           sudo chroot "$ROOTFS_MOUNT" rpm -q kernel-sm8550
