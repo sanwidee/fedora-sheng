@@ -471,7 +471,7 @@ jobs:
           # subpackage is intentionally not installed.
           sudo chroot "$ROOTFS_MOUNT" dnf install -y \
             kernel-sm8550 sheng-device-support sheng-sensors \
-            alsa-xiaomi-sheng libssc libva-v4l2-iris \
+            alsa-xiaomi-sheng alsa-utils libssc libva-v4l2-iris \
             libcamera libcamera-gstreamer \
             xiaomi-mipps-auth xiaomi-pen-status \
             xiaomi-sheng-fingerprint xiaomi-sheng-firmware
